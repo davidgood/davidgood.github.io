@@ -1,0 +1,21 @@
+# Zola generated files
+/public/
+/static/processed_images/
+
+# IDEs and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.aws/
+

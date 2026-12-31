@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block head_extra %}
+<style>
+#search-input{box-sizing:border-box;width:100%;padding:.6rem .8rem;background:transparent;border:1px solid currentColor;color:inherit;font:inherit;border-radius:.4rem}
+#search-input:focus{outline:2px solid var(--accent);outline-offset:2px}
+#search-status{margin:.6rem 0 1.5rem;text-align:left}
+#search-results h2{margin-bottom:.4rem;line-height:1.3}
+#search-results p{text-align:left;margin-bottom:.5rem;overflow-wrap:anywhere}
+#search-results mark{background:var(--accent);color:var(--tc);border-radius:.12em}
+#search-results .s{color:var(--accent)}
+</style>
+{% endblock head_extra %}
+
+{% block content %}
+<h1>Search</h1>
+<input id="search-input" autofocus type="search" aria-label="Search the site" placeholder="Search posts, projects, and tags">
+<p id="search-status" class="s" role="status"></p>
+<div id="search-results"></div>
+<noscript>Enable JavaScript to search this site.</noscript>
+
+{# Supplement Zola's page index with taxonomy membership and project entries. #}
+{% set tags = get_taxonomy(kind="tags") %}
+{% set collection = load_data(path="content/projects/projects.toml") %}
+<div id="search-data" hidden>
+    {% for tag in tags.items %}
+    {% for post in tag.pages %}
+    <span data-url="{{ post.permalink }}" data-tag="{{ tag.name }}"></span>
+    {% endfor %}
+    {% endfor %}
+    {% for project in collection.projects %}
+    <span data-url="{{ get_url(path='@/projects/_index.md') }}#{{ project.title | slugify }}"
+          data-title="{{ project.title }}" data-tags="{{ project.tags | default(value=[]) | json_encode }}">{{ project.intro | default(value="") }} {{ project.description | default(value="") }}</span>
+    {% endfor %}
+</div>
+{% for script in ["js/fuse.min.js", "search_index.en.js", "js/search.js"] %}
+<script src="{{ get_url(path=script) | safe }}"
+        integrity="sha384-{{ get_hash(path=script, sha_type=384, base64=true) | safe }}"></script>
+{% endfor %}
+{% endblock content %}

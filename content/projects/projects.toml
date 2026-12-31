@@ -1,0 +1,39 @@
+[[projects]]
+title = "Sharplings"
+url = "https://github.com/davidgood/sharplings"
+tags = ["C#", ".NET", "Education"]
+intro = "Learn C# by breaking things. Well, technically, I've already broken them for you."
+description = "Sharplings is a collection of 110 programming exercises designed to teach C# through hands-on problem-solving. Fix the code, save the file, and get immediate feedback. There's even a free companion book."
+links = [{ label = "Download the book", url = "https://github.com/davidgood/sharplings/releases/latest/download/The-CSharp-Book.pdf" }]
+
+[[projects]]
+title = "Grade-O-Matic"
+url = "https://github.com/davidgood/grade-o-matic"
+tags = ["Rust", "Axum", "PostgreSQL"]
+status = "In development"
+intro = "Grading programming assignments is a remarkably effective way to discover how many different ways there are to solve the same problem."
+description = "What started as a handful of Python scripts to automate grading has evolved into a classroom management and automated assessment platform written in Rust. It's also a convenient excuse to become a better Rust developer."
+
+[[projects]]
+title = "WuChem"
+url = "https://github.com/Walsh-University/WuChem"
+tags = ["Python", "Django", "HTMX", "PostgreSQL"]
+role = "Faculty Advisor & Developer"
+intro = "Where's that bottle of acetone, how much is left, and where's the safety data sheet?"
+description = "I worked with students at Walsh University to build WuChem, a mobile-first inventory and safety application for our chemistry labs. Students and faculty can search for chemicals, scan QR labels with their phones, and pull up safety data sheets right in the lab."
+
+[[projects]]
+title = "WuLims"
+url = "https://github.com/Walsh-University/WuLims"
+tags = ["Python", "Django", "HTMX", "PostgreSQL"]
+role = "Faculty Advisor & Developer"
+intro = "One of my favorite ways to teach software engineering is to give students a real problem, real users, and real consequences for questionable architectural decisions."
+description = "WuLims is a student-led Laboratory Information Management System at Walsh University. It handles sample tracking, chain of custody, experiments, results, approvals, and reporting while giving students hands-on experience building a full-stack application."
+
+[[projects]]
+title = "Nimbus"
+url = "https://github.com/davidgood/nimbus"
+tags = ["KDE", "QML", "Linux"]
+status = "Experimental"
+intro = "I wanted a Proton Drive client that felt at home on my KDE desktop. So I'm building one."
+description = "Nimbus is an independent, unofficial, open-source desktop client for Proton Drive, built using Proton's official SDK."

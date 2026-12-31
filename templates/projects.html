@@ -1,0 +1,61 @@
+{% extends "base.html" -%}
+{% block head_extra %}
+<style>
+.project{display:flow-root;margin:2rem 0}
+.project header,.project .tags,.project-links{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem}
+.project header{justify-content:space-between}
+.project h2{margin:0;font-size:1.55rem;line-height:1.25}
+.project h2 a:not(:hover){text-decoration:none}
+.project-role{font-style:italic;border-inline-start:2px solid var(--accent);padding-inline-start:.55rem}
+.project-status::before{content:"";display:inline-block;width:.45em;height:.45em;background:var(--accent);border-radius:50%;margin-right:.45em;vertical-align:.1em}
+.project .tags{gap:.4rem;margin:.75rem 0 1rem}
+.project .tags li{color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:.4rem;padding:.05rem .55rem}
+.project-image{max-width:min(40%,200px);float:right;margin:0 0 1rem 1rem}
+main p{text-align:left}
+.project p{margin-bottom:.8rem}
+.project-links{font-weight:600;clear:both}
+.project-links a{text-underline-offset:.2em}
+.project-links span{display:inline-block;font-size:.85em}
+</style>
+{% endblock head_extra %}
+{% block content -%}
+<h1>{{ section.title }}</h1>
+{{ section.content | safe }}
+{% set projects_data = load_data(path="content/" ~ section.path ~ "projects.toml", required=false) -%}
+{% if projects_data and projects_data.projects -%}
+{% for project in projects_data.projects -%}
+<hr>
+<article class="project" id="{{ project.title | slugify }}">
+    <header>
+        <h2>{% if project.emoji %}{{ project.emoji }} {% endif %}{% if project.url %}<a href="{{ project.url }}">{{ project.title }}</a>{% else %}{{ project.title }}{% endif %}</h2>
+        {% if project.role %}<span class="project-role s">{{ project.role }}</span>{% endif %}
+        {% if project.status %}<span class="project-status s">{{ project.status }}</span>{% endif %}
+    </header>
+    {% if project.date %}<p class="s">{{ project.date }}</p>{% endif %}
+    {% if project.tags %}
+    <ul class="tags s" aria-label="Technologies and topics">
+        {% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% if project.image %}
+    <img src="{{ get_url(path=section.path ~ project.image) }}" alt="{{ project.title }}" class="project-image">
+    {% endif %}
+    {% if project.intro %}<p>{{ project.intro }}</p>{% endif %}
+    {% if project.description %}<p>{{ project.description }}</p>{% endif %}
+    <div class="project-links">
+        {% if project.url %}<a href="{{ project.url }}" aria-label="View {{ project.title }} on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>{% endif %}
+        {% if project.links %}
+        {% for link in project.links %}
+        <a href="{{ link.url }}">{{ link.label }} <span aria-hidden="true">↗</span></a>
+        {% endfor %}
+        {% endif %}
+    </div>
+</article>
+{% endfor %}
+<hr>
+<p><em>My backlog is infinite. My curiosity is worse.</em></p>
+<p class="project-links"><a href="https://github.com/davidgood?tab=repositories">Explore everything on GitHub <span aria-hidden="true">↗</span></a></p>
+{% else %}
+<p>No projects found.</p>
+{% endif %}
+{% endblock content %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if config.extra.profile_picture %}
+<div class="profile-pic">
+    <img src="{{ config.extra.profile_picture }}" alt="David Good" width="360" height="360">
+</div>
+{% endif %}
+<article>{{ section.content | safe }}</article>
+
+{% endblock content %}

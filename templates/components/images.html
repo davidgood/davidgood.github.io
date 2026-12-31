@@ -1,0 +1,71 @@
+{# Image components for responsive image handling #}
+{# Usage in content: {{ <image src="photo.jpg" alt="Description"/> }} #}
+
+{% component image(src, alt, path = none, class = "", @config, @page = none) -%}
+{% if path -%}
+{% set abspath = path ~ src -%}
+{% else -%}
+{% set abspath = page.colocated_path ~ src -%}
+{% endif -%}
+{% set meta = get_image_metadata(path=abspath) -%}
+{% set_global srcset = "" -%}
+{% for s in config.extra.images_sizes -%}
+{% if meta.width >= s -%}
+{% set resized = resize_image(format=config.extra.image_format, path=abspath, width=s, op="fit_width", quality=config.extra.image_quality) -%}
+{% if srcset %}{% set_global srcset = srcset ~ ", " %}{% endif -%}
+{% set_global srcset = srcset ~ resized.url ~ " " ~ s ~ "w" -%}
+{% endif -%}
+{% endfor -%}
+{% set default_resized = resize_image(format=config.extra.image_format, path=abspath, width=config.extra.images_default_size, op="fit_width", quality=config.extra.image_quality) -%}
+<img alt="{{ alt }}" title="{{ alt }}" src="{{ default_resized.url | safe }}" srcset="{{ srcset | safe }}" class="{{ class }}" />
+{%- endcomponent image %}
+
+{# Original image without resizing: {{ <image_original src="photo.jpg" alt="Description"/> }} #}
+{% component image_original(src, alt, class = "", @page = none) -%}
+<img alt="{{ alt }}" title="{{ alt }}" src="{{ get_url(path=page.path ~ src) | safe }}" class="{{ class }}" />
+{%- endcomponent image_original %}
+
+{% component avatar_demo() %}
+<figure class="avatar-demo">
+    <div class="avatar-pair">
+        <div>
+            <img class="avatar-before" src="{{ get_url(path='images/david-good.png') | safe }}" alt="White fringe around the avatar's black outline">
+            Before
+        </div>
+        <div>
+            <div class="profile-pic"><img id="avatar-preview" src="{{ get_url(path='images/david-good.png') | safe }}" alt="The same avatar cropped inside the outline"></div>
+            After
+        </div>
+    </div>
+    <figcaption>
+        <div id="avatar-controls" hidden>
+            <label for="avatar-scale">Image scale</label>
+            <output for="avatar-scale" id="avatar-value">1.025</output>
+            <input id="avatar-scale" type="range" min="1" max="1.1" step="0.001" value="1.025">
+        </div>
+        <span class="s">Same PNG, two circular crops. The dark background makes the edge easier to see.</span>
+    </figcaption>
+</figure>
+<style>
+.avatar-demo{margin:0 0 1.5rem;text-align:center}
+.avatar-pair{display:flex;justify-content:center;gap:clamp(.5rem,5vw,3rem);padding:1.25rem .5rem .75rem;background:#1b1f2f;color:#fff;border-radius:.5rem}
+.avatar-pair .profile-pic,.avatar-pair .avatar-before{display:block;width:min(8rem,34vw);height:min(8rem,34vw);margin:0 auto .5rem;border-radius:50%}
+.avatar-demo figcaption{margin-top:.75rem}
+.avatar-demo output{margin-inline-start:.5rem;font:1rem monospace;color:var(--accent)}
+.avatar-demo input{display:block;margin:0 auto .5rem;width:min(100%,20rem);height:1.5rem;accent-color:var(--accent)}
+</style>
+<script>
+(() => {
+    const slider = document.getElementById('avatar-scale');
+    const preview = document.getElementById('avatar-preview');
+    const value = document.getElementById('avatar-value');
+    function update() {
+        value.value = slider.valueAsNumber.toFixed(3);
+        preview.style.transform = 'scale(' + slider.value + ')';
+    }
+    slider.addEventListener('input', update);
+    update();
+    document.getElementById('avatar-controls').hidden = false;
+})();
+</script>
+{% endcomponent avatar_demo %}
